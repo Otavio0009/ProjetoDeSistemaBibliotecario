@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Livro {
@@ -55,21 +56,26 @@ public class Livro {
         this.status = status;
     }
 
-    public void emprestar(String data, String usuario) {
+    public void emprestar(String cliente) {
         this.setStatus("Emprestado");
-        Movimentacao m = new Movimentacao("Emprestado", data, "Livros: " + this.titulo + " -Usuário: " + usuario);
+        Movimentacao m = new Movimentacao("Emprestado", "Livros: " + this.titulo + " -Usuário: " + cliente);
         this.historico.add(m);
+        System.out.println("Livro emprestado em: " + LocalDateTime.now());
+
     }
 
-    public void devolucao(String data, String usuario) {
+    public void devolucao(String cliente) {
         this.setStatus("Disponivel");
-        Movimentacao m = new Movimentacao("Devolvido", data, "Livros: " + this.titulo + " -Usuario: " + usuario);
+        Movimentacao m = new Movimentacao("Devolvido", "Livros: " + this.titulo + " -Usuario: " + cliente);
         this.historico.add(m);
+        System.out.println("Livro devolvido em: " + LocalDateTime.now());
     }
 
-    public void reservado(String data, String usuario) {
+    public void reservado(String cliente) {
         this.setStatus("Reservado");
-        Movimentacao m = new Movimentacao("Reservado", data, "Livros: " + this.titulo + " -Usuario: " + usuario);
+        Movimentacao m = new Movimentacao("Reservado", "Livros: " + this.titulo + " -Usuario: " + cliente);
+        this.historico.add(m);
+        System.out.println("Livro reservado em: " + LocalDateTime.now());
     }
 
     public void resumo() {

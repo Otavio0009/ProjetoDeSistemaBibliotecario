@@ -1,12 +1,15 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Movimentacao {
     private String tipo;
-    private String data;
+    private LocalDateTime data;
     private String detalhes;
 
-    public Movimentacao(String tipo, String data, String detalhes) {
+    public Movimentacao(String tipo, String detalhes) {
         this.tipo = tipo;
-        this.data = data;
         this.detalhes = detalhes;
+        this.data = LocalDateTime.now();
     }
 
     public String getTipo() {
@@ -14,15 +17,8 @@ public class Movimentacao {
     }
 
     public void setTipo(String tipo) {
+
         this.tipo = tipo;
-    }
-
-    public String getData() {
-        return data;
-    }
-
-    public void setData(String data) {
-        this.data = data;
     }
 
     public String getDetalhes() {
@@ -35,6 +31,7 @@ public class Movimentacao {
 
     @Override
     public String toString() {
-        return this.getTipo() + " | " + this.getData() + " | " + this.getDetalhes();
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return this.getTipo() + " | " + this.data.format(formato) + " | " + this.getDetalhes();
     }
 }
